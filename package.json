@@ -2,14 +2,30 @@
   "name": "aula-backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/server.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "dev": "node --env-file=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "typecheck": "tsc",
+    "db:generate": "drizzle-kit generate",
+    "db:seed": "node --env-file-if-exists=.env src/db/seed.ts"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
     "typescript": "^7.1.2"
-  }
+  },
+  "dependencies": {
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "typebox": "^1.4.10"
+  },
+  "private": true
 }
